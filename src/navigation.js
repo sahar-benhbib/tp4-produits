@@ -34,18 +34,22 @@ const Navigation = () => {
           })}
         />
         <Stack.Screen
-          name="Product Detail"
-          component={ProductDetailsScreen}
-          options={({ navigation }) => ({
-            presentation: "fullScreenModal",
-            title: "Détails",
-            headerLeft: () => (
-              <Pressable onPress={() => navigation.goBack()}>
-                <FontAwesome5 name="times" size={20} color="black" />
-              </Pressable>
-            ),
-          })}
-        />
+  name="Product Detail"
+  component={ProductDetailsScreen}
+  options={({ navigation }) => ({
+    presentation: "fullScreenModal",
+    title: "Détails",
+    headerLeft: () => (
+      <Pressable
+        onPress={() => navigation.goBack()}
+        hitSlop={20}
+        style={{ padding: 8 }}
+      >
+        <FontAwesome5 name="times" size={22} color="black" />
+      </Pressable>
+    ),
+  })}
+/>
         <Stack.Screen name="Cart" component={ShoppingCart} />
       </Stack.Navigator>
     </NavigationContainer>

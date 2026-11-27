@@ -1,7 +1,11 @@
 import { FlatList, Image, Pressable, StyleSheet } from "react-native";
-import products from "../data/products";
+import { useSelector } from "react-redux";
+import { useNavigation } from "@react-navigation/native";
 
-const ProductScreen = ({ navigation }) => {
+const ProductScreen = () => {
+  const navigation = useNavigation();
+  const products = useSelector((state) => state.products.products);
+
   return (
     <FlatList
       data={products}
